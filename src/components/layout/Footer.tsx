@@ -11,12 +11,9 @@ export default function Footer() {
             <a className="footer-link" href={profile.github}>GitHub</a>
             <a className="footer-link" href={profile.linkedin}>LinkedIn</a>
             <a className="footer-link" href={`mailto:${profile.email}`}>Email</a>
+            <a className="footer-link" href="/credits.html">Credits</a>
           </div>
         </div>
-        <p className="mt-6 border-t border-accent/20 pt-5 text-sm text-secondary">
-          Adapted from <a className="underline" href="https://github.com/AmnaKhan1323/Portfolio">Amna Khan’s portfolio</a>.
-          3D models by <a className="underline" href="/desktop_pc/license.txt">Yolala1232</a> and <a className="underline" href="/planet/license.txt">cmzw</a> under <a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-        </p>
       </div>
     </footer>
   );

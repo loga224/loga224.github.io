@@ -1,3 +1,5 @@
+import java from "../assets/tech/java.svg";
+import fhir from "../assets/tech/fhir.svg";
 import backend from "../assets/backend.png";
 import creator from "../assets/creator.png";
 import mobile from "../assets/mobile.png";
@@ -60,6 +62,7 @@ export const education = {
 };
 
 export const technologies = [
+  { name: "Java", icon: java }, { name: "FHIR", icon: fhir },
   { name: "Python", icon: python }, { name: "JavaScript", icon: javascript },
   { name: "React", icon: react }, { name: "PostgreSQL", icon: postgres },
   { name: "Docker", icon: docker }, { name: "Git", icon: git },
