@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import { SceneVisibility } from "./sceneVisibility";
 import React, { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import {
@@ -39,9 +41,10 @@ const Ball = ({ imgUrl }: { imgUrl: string }) => {
 };
 
 const BallCanvas: React.FC<{ icon: string }> = ({ icon }) => {
+  const visible = useContext(SceneVisibility);
   return (
     <Canvas
-      frameloop="always"
+      frameloop={visible ? "always" : "never"}
       dpr={1}
 
     >

@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import { SceneVisibility } from "./sceneVisibility";
 import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
@@ -13,10 +15,11 @@ const Earth = () => {
 };
 
 const EarthCanvas = () => {
+  const visible = useContext(SceneVisibility);
   return (
     <Canvas
 
-      frameloop="always"
+      frameloop={visible ? "always" : "never"}
       dpr={[1, 1.5]}
 
       camera={{

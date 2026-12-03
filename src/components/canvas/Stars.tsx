@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import { SceneVisibility } from "./sceneVisibility";
 import { useState, useRef, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial, Preload } from "@react-three/drei";
@@ -33,9 +35,10 @@ const Stars = () => {
 };
 
 const StarsCanvas = () => {
+  const visible = useContext(SceneVisibility);
   return (
     <div className="absolute inset-0 z-0 h-auto w-full">
-      <Canvas dpr={1} camera={{ position: [0, 0, 1] }}>
+      <Canvas frameloop={visible ? "always" : "never"} dpr={1} camera={{ position: [0, 0, 1] }}>
         <Suspense fallback={null}>
           <Stars />
         </Suspense>
