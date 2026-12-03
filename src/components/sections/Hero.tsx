@@ -18,7 +18,7 @@ export default function Hero() {
           <p className={`mt-2 ${styles.heroSubText}`}>{profile.headline}<br />{profile.focus}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="#contact" className="hero-cta-btn rounded-full bg-[#7042d1] px-5 py-3 font-bold hover:bg-[#6036bd]">Contact me</a>
-            <a href={profile.resume} download className="rounded-full border-2 border-accent px-5 py-3 font-bold hover:bg-accent/20">Download résumé</a>
+            <a href={profile.resume} download className="rounded-full border-2 border-accent px-5 py-3 font-bold hover:bg-accent/20">Download resume</a>
             <a href="#projects" className="rounded-full border-2 border-white/30 px-5 py-3 font-bold hover:bg-white/10">View projects</a>
           </div>
           <div className="mt-4 flex gap-5 text-sm text-secondary">

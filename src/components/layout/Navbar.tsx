@@ -39,7 +39,7 @@ export default function Navbar() {
           {navLinks.map(({ id, title }) => (
             <li key={id}><a className="block py-1 text-secondary hover:text-white" href={`#${id}`} onClick={() => setOpen(false)}>{title}</a></li>
           ))}
-          <li><a className="inline-block rounded-full border border-accent px-4 py-2 font-semibold hover:bg-accent/20" href={profile.resume} download onClick={() => setOpen(false)}>Résumé</a></li>
+          <li><a className="inline-block rounded-full border border-accent px-4 py-2 font-semibold hover:bg-accent/20" href={profile.resume} download onClick={() => setOpen(false)}>Resume</a></li>
           <li><a className="inline-block rounded-full bg-[#7042d1] px-4 py-2 font-semibold hover:bg-[#6036bd]" href={profile.github}>GitHub</a></li>
         </ul>
       </div>

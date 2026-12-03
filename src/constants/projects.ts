@@ -68,7 +68,7 @@ export const projects: Project[] = [
     description: "A responsive website for home-care services and appointment booking.",
     problem: "Patients need a way to request home-care services, and staff need a schedule for managing requests.",
     solution: "Provide service pages, a patient appointment request flow, staff sign-in and an appointment calendar.",
-    details: "The résumé documents development of these workflows and functional testing since October 2026.",
+    details: "The resume documents development of these workflows and functional testing since October 2026.",
     stack: ["React", "Vite"],
     concept: ["Services", "Booking", "Calendar"],
   },
