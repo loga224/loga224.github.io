@@ -1,7 +1,17 @@
+export const projectCategories = [
+  "Healthcare Interoperability", "Healthcare Imaging", "Healthcare Security",
+  "UAE Healthcare", "Insurance & Claims", "Healthcare Analytics",
+] as const;
+
+type ProjectCategory = typeof projectCategories[number];
+
 type Project = {
   name: string;
   title: string;
   description: string;
+  categories?: ProjectCategory[];
+  featured?: boolean;
+  intendedStack?: boolean;
   problem?: string;
   solution?: string;
   details?: string;
@@ -14,7 +24,32 @@ type Project = {
 
 export const projects: Project[] = [
   {
+    name: "GulfConnect", title: "Healthcare Information Exchange Gateway",
+    categories: ["Healthcare Interoperability", "UAE Healthcare"],
+    featured: true,
+    intendedStack: true,
+    description: "A gateway concept for exchanging standardized clinical data across healthcare systems, informed by NABIDH, Malaffi and Riayati.",
+    problem: "Clinical systems need to exchange, validate and reconcile data from different message formats and patient identifiers.",
+    solution: "The design covers HL7 v2 to FHIR transformation, FHIR R4 exchange, patient matching, clinical validation and configurable HIE adapters.",
+    details: "The design also covers API authentication, consent management, transaction monitoring, audit logging, error handling and message reprocessing. Intended for UAE and international HIE use cases, with synthetic clinical records and simulated external adapters.",
+    stack: ["Python", "FastAPI", "FHIR R4", "HL7 v2", "PostgreSQL", "REST APIs", "Docker", "JSON", "XML", "JWT"],
+    concept: ["HL7 message", "HIE gateway", "FHIR resource"],
+  },
+  {
+    name: "ClaimBridge", title: "Healthcare Claims Integration Engine",
+    categories: ["Healthcare Interoperability", "UAE Healthcare", "Insurance & Claims"],
+    featured: true,
+    intendedStack: true,
+    description: "A claims integration concept for provider-to-payer exchange, informed by eClaimLink and Shafafiya.",
+    problem: "Healthcare providers and payers need to validate claims and track submissions through approval or rejection.",
+    solution: "The design covers eligibility, claim creation and validation, configurable XML/JSON transformations and FHIR Claim, ClaimResponse, Coverage and ExplanationOfBenefit resources.",
+    details: "Intended for UAE providers, payers, healthcare technology vendors and RCM teams. The design uses synthetic claims and simulated submissions and covers rejection handling, status tracking, audit logs and a monitoring dashboard.",
+    stack: ["Python", "FastAPI", "FHIR R4", "PostgreSQL", "XML", "JSON", "REST APIs", "Docker", "JWT"],
+    concept: ["Eligibility", "Validate claim", "Payer simulation"],
+  },
+  {
     name: "ImageFlow", title: "DICOM & PACS Integration",
+    categories: ["Healthcare Imaging", "Healthcare Interoperability"],
     description: "Architecture for managing, retrieving and viewing medical images.",
     problem: "Clinical imaging teams need to locate the right study and retrieve its images within a PACS workflow.",
     solution: "Design a responsive DICOM viewer with navigation across patients, studies, series and images, using role-based access and audit logging.",
@@ -24,6 +59,7 @@ export const projects: Project[] = [
   },
   {
     name: "FHIRCore", title: "Enterprise FHIR Server",
+    categories: ["Healthcare Interoperability"],
     description: "A FHIR R4 server for exchanging structured clinical data.",
     problem: "Healthcare systems need consistent formats and interfaces for exchanging clinical records.",
     solution: "Expose FHIR resources over REST with validation, referential integrity, search and version history.",
@@ -33,6 +69,7 @@ export const projects: Project[] = [
   },
   {
     name: "FHIRForge", title: "HL7 v2 to FHIR Integration Engine",
+    categories: ["Healthcare Interoperability"],
     description: "An integration engine that bridges HL7 v2 interfaces and FHIR applications.",
     problem: "Systems that exchange HL7 v2 messages cannot directly supply FHIR consumers with the resources they expect.",
     solution: "Parse and validate incoming HL7 v2 messages, then map supported messages to FHIR resources.",
@@ -41,6 +78,7 @@ export const projects: Project[] = [
   },
   {
     name: "HealthShield", title: "Secure Healthcare API Gateway",
+    categories: ["Healthcare Security"],
     description: "An API gateway that protects access to healthcare services.",
     problem: "Healthcare services need consistent controls for access, request validation and auditing.",
     solution: "Centralize OAuth 2.0 and JWT access control, rate limiting, request validation and audit logging.",
@@ -50,13 +88,15 @@ export const projects: Project[] = [
   },
   {
     name: "PatientResolve", title: "Master Patient Index",
+    categories: ["Healthcare Interoperability"],
     description: "A patient identity project for matching records across source systems.",
     problem: "Separate systems can contain duplicate or inconsistent records for the same patient.",
     solution: "Identify potential matches and present duplicates for review and reconciliation.",
     concept: ["Records", "Match", "Review"],
   },
   {
-    name: "ClinicalPulse", title: "Clinical Analytics and Monitoring",
+    name: "ClinicalPulse", title: "Real-Time Healthcare Analytics",
+    categories: ["Healthcare Analytics"],
     description: "A project for processing clinical data and monitoring trends.",
     problem: "Clinical teams need a way to track trends across incoming data.",
     solution: "Process clinical data for analytics and monitoring.",

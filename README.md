@@ -8,7 +8,7 @@ The [live portfolio](https://loga224.github.io/) is a static React, TypeScript a
 - Update employment, education, skills and certifications in `src/constants/index.ts`. Add certificate previews after public approval and redaction.
 - Update project details, status, links and images in `src/constants/projects.ts`. Store public images in `public/` and reference them with root-relative paths. Cards without project screenshots show labeled concept illustrations.
 - Replace `public/resume.pdf` with a public copy that excludes private contact details and identifiers.
-- Update sharing metadata in `index.html` and the image in `public/social-preview.png`.
+- Update sharing metadata in `index.html` and the image in `public/social-preview-india-uae.png`.
 
 ## Preview and deploy
 

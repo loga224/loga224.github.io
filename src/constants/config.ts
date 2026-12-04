@@ -1,7 +1,11 @@
 export const profile = {
-  name: "Loganathan",
-  headline: "Healthcare IT Executive",
-  focus: "Interoperability, medical imaging and healthcare APIs",
+  name: "Loganathan R.",
+  headline: "Healthcare Integration & Interoperability Engineer",
+  focus: "HL7 | FHIR | DICOM | PACS | Healthcare APIs",
+  availability: "Open to Opportunities in India & United Arab Emirates (UAE) | Willing to Relocate",
+  currentLocation: "India",
+  indiaLocations: "Chennai, Bengaluru, Hyderabad, Pune, Coimbatore and Kochi",
+  uaeLocations: "Dubai, Abu Dhabi, Sharjah, Ajman and other emirates",
   email: "loganathvicky2003@gmail.com",
   github: "https://github.com/loga224/",
   linkedin: "https://www.linkedin.com/in/loganathan-r-859a29225/",
@@ -9,12 +13,11 @@ export const profile = {
 };
 
 export const config = {
-  hero: { name: profile.name, p: [profile.headline, profile.focus] },
   sections: {
     about: {
       p: "Introduction",
       h2: "Overview.",
-      content: "I support hospital management software and clinical workflows at Sri Narayani Hospital & Research Centre. My work includes troubleshooting applications, managing user access, and coordinating fixes with vendors and hospital teams. I am building on that experience through projects in healthcare data exchange, medical imaging, and secure API development.",
+      content: "I bring hands-on hospital information system experience to healthcare interoperability, clinical system integration and software development. My technical interests include HL7 v2, FHIR, DICOM, PACS, health information exchange, REST APIs, clinical data exchange and claims integration. My portfolio explores standards-based integration for India and the UAE, drawing on ABDM, NABIDH, Malaffi and Riayati as ecosystem references.",
     },
     experience: { p: "Career", h2: "Work Experience." },
   },

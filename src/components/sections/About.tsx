@@ -67,6 +67,11 @@ const About = () => {
         {config.sections.about.content}
       </motion.p>
 
+      <div className="mt-6 max-w-3xl space-y-2 text-secondary">
+        <h3 className="text-xl font-semibold text-white">Roles I’m targeting</h3>
+        <p>Healthcare Integration Engineer, Healthcare Interoperability Engineer, HL7 Interface Engineer, FHIR Developer, Healthcare Software Developer and Healthcare API Developer.</p>
+        <p>I’m also interested in Clinical Systems Integration Engineer, Healthcare Interface Analyst, PACS/DICOM Integration Engineer, HIE Integration Engineer and Healthcare Claims Integration Developer roles.</p>
+      </div>
       <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {services.map((service, index) => (
           <ServiceCard key={service.title} index={index} {...service} />
