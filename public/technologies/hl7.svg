@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect x="4" y="34" width="120" height="60" rx="15" fill="#97183e"/>
+  <text x="64" y="78" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="40">HL7</text>
+</svg>

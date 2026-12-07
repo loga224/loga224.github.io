@@ -1,5 +1,9 @@
-﻿import { profile } from "../../constants/config";
+import { lazy } from "react";
+import Scene from "../canvas/Scene";
+import { profile } from "../../constants/config";
 import Icon from "../atoms/Icon";
+
+const Computers = lazy(() => import("../canvas/Computers"));
 
 export default function Hero() {
   return (
@@ -10,7 +14,7 @@ export default function Hero() {
         <div className="hero-copy">
           <h1 id="hero-title">Hi, I&apos;m <span>{profile.name}</span></h1>
           <p className="hero-role">{profile.headline}</p>
-          <p className="hero-focus">Building connected healthcare systems through HL7, FHIR, DICOM and secure APIs.</p>
+          <p className="hero-focus">Building connected healthcare systems.</p>
           <div className="hero-actions">
             <a className="primary-action" href="#contact">Hire Me</a>
             <a href={profile.resume} download>Resume</a>
@@ -21,9 +25,10 @@ export default function Hero() {
             <a href={profile.linkedin} aria-label="LinkedIn" title="LinkedIn"><Icon name="linkedin" /></a>
             <a href={`mailto:${profile.email}`} aria-label="Email" title="Email"><Icon name="mail" /></a>
           </div>
-          <p className="hero-availability">{profile.availability}</p>
+
         </div>
       </div>
+      <div className="computer-stage"><Scene fallback={<img className="model-fallback workstation-poster" src="/scenes/workstation.webp" alt="" width="610" height="291" />}><Computers /></Scene></div>
     </section>
   );
 }

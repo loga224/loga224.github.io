@@ -2,21 +2,17 @@ import { useReducedMotion } from "framer-motion";
 import { VerticalTimeline, VerticalTimelineElement } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
 import { experiences } from "../../constants";
-import { config } from "../../constants/config";
 import { SectionWrapper } from "../../hoc";
-import { Header } from "../atoms/Header";
 
 function Experience() {
   const reducedMotion = useReducedMotion();
   return (
     <>
-      <Header useMotion {...config.sections.experience} />
+      <h2 className="portfolio-heading">Work Experience<span>.</span></h2>
       <div className="mt-10">
         <VerticalTimeline animate={!reducedMotion}>
           {experiences.map(({ title, companyName, date, icon, points }) => (
             <VerticalTimelineElement key={companyName}
-              contentStyle={{ background: "#1d1836", color: "#fff" }}
-              contentArrowStyle={{ borderRight: "7px solid #1d1836" }}
               date={date} iconStyle={{ background: "#42277b" }}
               icon={<span className="grid h-full w-full place-items-center text-[11px] font-bold xl:text-sm" aria-hidden="true">{icon}</span>}
             >

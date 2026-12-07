@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect x="4" y="30" width="120" height="68" rx="15" fill="#203d73"/>
+  <path d="M16 55h25l8-10 12 17 8-7h43" fill="none" stroke="#72c5ff" stroke-width="4"/>
+  <text x="64" y="85" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="25">DICOM</text>
+</svg>

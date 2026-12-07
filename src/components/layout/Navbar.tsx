@@ -30,10 +30,12 @@ export default function Navbar() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
         <a href="#top" className="flex shrink-0 items-center gap-2 font-bold text-white" onClick={() => setOpen(false)}>
-          <span className="grid h-9 w-9 place-items-center rounded-xl border border-accent bg-tertiary text-lg text-[#c5afff]" aria-hidden="true">L</span>
-          {profile.name}
+          <span className="grid h-9 w-9 place-items-center rounded-xl nav-brand-mark border border-accent text-lg" aria-hidden="true">L</span>
+          <span className="nav-name">{profile.name}</span>
         </a>
         <div className="nav-controls xl:order-last">
+          <a className="nav-resume" href={profile.resume} download>Resume</a>
+          <a className="icon-link" href={profile.github} aria-label="GitHub" title="GitHub"><Icon name="github" /></a>
           <button type="button" className="theme-control" aria-label={light ? "Switch to dark mode" : "Switch to light mode"} title={light ? "Switch to dark mode" : "Switch to light mode"} onClick={() => {
             localStorage.setItem("portfolio-theme", light ? "dark" : "light");
             setLight(!light);

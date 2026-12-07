@@ -1,7 +1,7 @@
-import { Component, type ReactNode, Suspense, useEffect, useRef, useState } from "react";
+import { Component, type ReactNode, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 
-import { SceneVisibility } from "./sceneVisibility";
+import { SceneReady, SceneVisibility } from "./sceneVisibility";
 
 let webglAvailable: boolean | undefined;
 
@@ -40,14 +40,16 @@ export default function Scene({ children, fallback, decorative = false }: {
   const [visible, setVisible] = useState(false);
   const [hasEntered, setHasEntered] = useState(false);
   const reducedMotion = useReducedMotion();
+  const [ready, setReady] = useState(false);
+  const markReady = useCallback(() => setReady(true), []);
 
   useEffect(() => {
     const element = container.current;
-    if (!element || reducedMotion || !supportsWebGL()) return;
+    if (!element || reducedMotion || !supportsWebGL() || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(([entry]) => {
       setVisible(entry.isIntersecting);
       if (entry.isIntersecting) setHasEntered(true);
-    }, { rootMargin: "120px" });
+    }, { threshold: 0.005 });
     observer.observe(element);
     return () => observer.disconnect();
   }, [reducedMotion]);
@@ -57,7 +59,12 @@ export default function Scene({ children, fallback, decorative = false }: {
       {hasEntered && !reducedMotion ? (
         <SceneBoundary fallback={fallback}>
           <SceneVisibility.Provider value={visible}>
-            <Suspense fallback={fallback}>{children}</Suspense>
+            {!ready && fallback}
+            <SceneReady.Provider value={markReady}>
+              <div className="absolute inset-0">
+                <Suspense fallback={null}>{children}</Suspense>
+              </div>
+            </SceneReady.Provider>
           </SceneVisibility.Provider>
         </SceneBoundary>
       ) : fallback}

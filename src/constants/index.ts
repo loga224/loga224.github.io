@@ -1,10 +1,8 @@
 export const navLinks = [
   { id: "about", title: "About" },
-  { id: "work", title: "Experience" },
-  { id: "education", title: "Education" },
-  { id: "tech", title: "Skills" },
   { id: "projects", title: "Projects" },
-  { id: "ecosystem", title: "Ecosystem" },
+  { id: "tech", title: "Technologies" },
+  { id: "work", title: "Experience" },
   { id: "certifications", title: "Certifications" },
   { id: "contact", title: "Contact" },
 ];
@@ -16,11 +14,9 @@ export const experiences = [
     date: "Jan 2026 – Present",
     icon: "IT",
     points: [
-      "Support Practo Insta HMS and manage user accounts, permissions and application configurations.",
-      "Troubleshoot software issues, track and escalate service requests, and coordinate resolution with vendors and hospital teams.",
-      "Support registration, outpatient and inpatient care, billing, laboratory and radiology workflows.",
-      "Work with clinical systems and patient confidentiality practices, with exposure to DICOM/PACS, healthcare data exchange and application security.",
-      "Identify opportunities for integration, workflow automation and process improvement.",
+      "Support Practo Insta HMS, including user access, permissions and application configuration.",
+      "Troubleshoot and escalate application issues with hospital teams and vendors.",
+      "Support registration, inpatient and outpatient care, billing, laboratory and radiology workflows.",
     ],
   },
   {
@@ -29,8 +25,8 @@ export const experiences = [
     date: "Aug 2025 – Jan 2026",
     icon: "XML",
     points: [
-      "Converted source documents into structured EPUB files through HTML/XML tagging, formatting and digital typesetting.",
-      "Validated and proofread content, corrected markup and formatting errors, and managed a daily production target of four files.",
+      "Converted source documents into structured EPUB files using HTML/XML tagging and digital typesetting.",
+      "Proofread content and corrected markup and formatting errors.",
     ],
   },
 ];
@@ -39,22 +35,12 @@ export const education = {
   degree: "B.Sc. Computer Science",
   institution: "Vellore Institute of Technology (VIT)",
   date: "Sep 2021 – Jul 2025",
-  details: "CGPA 7.1/10. Coursework included object-oriented programming, database management, computer networks, software engineering, and data structures and algorithms.",
 };
-
-export const skills = [
-  { label: "Healthcare Standards", icon: "standards", items: "HL7 v2, FHIR R4, MLLP, DICOM, DICOMweb, PACS, IHE PIXm and PDQm subsets" },
-  { label: "Programming Languages", icon: "code", items: "Python, Java, JavaScript, TypeScript, SQL, HTML and CSS" },
-  { label: "Frameworks & Databases", icon: "database", items: "FastAPI, Spring Boot, React, HAPI FHIR, PostgreSQL and SQLite" },
-  { label: "Integration & Security", icon: "shield", items: "REST APIs, JSON, XML, OAuth 2.0, OpenID Connect, JWT, Keycloak and SMART on FHIR scopes" },
-  { label: "Development & Testing Tools", icon: "tools", items: "Git, GitHub, Postman, Orthanc, OHIF, Pytest, JUnit, Playwright, OpenAPI and Swagger" },
-] as const;
 
 type Certification = {
   title: string;
   issuer: string;
   date: string;
-  preview?: string;
   verification?: string;
 };
 
