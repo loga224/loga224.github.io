@@ -1,31 +1,12 @@
-import java from "../assets/tech/java.svg";
-import fhir from "../assets/tech/fhir.svg";
-import backend from "../assets/backend.png";
-import creator from "../assets/creator.png";
-import mobile from "../assets/mobile.png";
-import web from "../assets/web.png";
-import python from "../assets/tech/python.svg";
-import javascript from "../assets/tech/javascript.png";
-import react from "../assets/tech/reactjs.png";
-import postgres from "../assets/tech/postgresql.svg";
-import docker from "../assets/tech/docker.png";
-import git from "../assets/tech/git.png";
-
 export const navLinks = [
   { id: "about", title: "About" },
   { id: "work", title: "Experience" },
   { id: "education", title: "Education" },
   { id: "tech", title: "Skills" },
   { id: "projects", title: "Projects" },
+  { id: "ecosystem", title: "Ecosystem" },
   { id: "certifications", title: "Certifications" },
   { id: "contact", title: "Contact" },
-];
-
-export const services = [
-  { title: "Hospital IT", icon: mobile },
-  { title: "Interoperability", icon: backend },
-  { title: "Medical Imaging", icon: web },
-  { title: "API Security", icon: creator },
 ];
 
 export const experiences = [
@@ -61,21 +42,13 @@ export const education = {
   details: "CGPA 7.1/10. Coursework included object-oriented programming, database management, computer networks, software engineering, and data structures and algorithms.",
 };
 
-export const technologies = [
-  { name: "Java", icon: java }, { name: "FHIR", icon: fhir },
-  { name: "Python", icon: python }, { name: "JavaScript", icon: javascript },
-  { name: "React", icon: react }, { name: "PostgreSQL", icon: postgres },
-  { name: "Docker", icon: docker }, { name: "Git", icon: git },
-];
-
 export const skills = [
-  ["Healthcare interoperability", "HL7 v2, HL7 FHIR R4, clinical data exchange, OpenHIE architecture, HIE and Master Patient Index concepts"],
-  ["Medical imaging and clinical workflows", "DICOM, PACS, and hands-on HMS workflows covering registration, billing, laboratory and radiology"],
-  ["Development and integration", "Python, Java, JavaScript, SQL, FastAPI, RESTful APIs, JSON, XML, Git, GitHub, Postman and Docker"],
-  ["API security", "API authentication, OAuth 2.0, JWT, role-based access control and audit logging"],
-  ["Standards and tools of interest", "DICOMweb, RIS, HIS, EMR, EHR and LIS workflows, SNOMED CT, LOINC, ICD-10, Mirth Connect and Orthanc"],
-  ["UAE healthcare ecosystem familiarity", "NABIDH (Dubai), Malaffi (Abu Dhabi), Riayati (UAE), healthcare information exchange, eClaimLink, Shafafiya, healthcare claims integration, revenue cycle management (RCM), insurance eligibility, claims validation and healthcare data privacy"],
-  ["Indian healthcare ecosystem familiarity", "Ayushman Bharat Digital Mission (ABDM), ABHA, FHIR-based health data exchange, National Health Claims Exchange (NHCX) and digital health interoperability"],
+  ["Healthcare interoperability", "HL7 v2, FHIR R4, MLLP, DICOM, DICOMweb, PACS, HAPI FHIR, HIE, master patient index, IHE PIXm and PDQm subsets, SMART on FHIR scopes"],
+  ["Healthcare domain knowledge", "HIS/HMS workflows, clinical data exchange, registration, laboratory integration concepts, radiology workflows, claims, prior authorization, consent, patient identity and interface troubleshooting"],
+  ["Programming and development", "Python, Java, JavaScript, TypeScript, SQL, HTML and CSS"],
+  ["Frameworks and databases", "FastAPI, Spring Boot, React, PostgreSQL and SQLite"],
+  ["Security and integration", "REST APIs, JSON, XML, OAuth 2.0, OpenID Connect, JWT, Keycloak, role-based access control, API validation and network troubleshooting"],
+  ["Tools and testing", "Git, GitHub, Postman, Orthanc, OHIF, Pytest, JUnit, Playwright, OpenAPI and Swagger"],
 ];
 
 type Certification = {

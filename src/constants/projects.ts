@@ -1,107 +1,150 @@
 export const projectCategories = [
-  "Healthcare Interoperability", "Healthcare Imaging", "Healthcare Security",
-  "UAE Healthcare", "Insurance & Claims", "Healthcare Analytics",
+  "HL7 & FHIR", "DICOM & PACS", "Healthcare Information Exchange", "Healthcare Security",
+  "Patient Identity", "Claims & Insurance", "Monitoring & Analytics",
 ] as const;
 
-type ProjectCategory = typeof projectCategories[number];
+export type ProjectCategory = typeof projectCategories[number];
 
 type Project = {
   name: string;
   title: string;
+  version: string;
+  categories: ProjectCategory[];
   description: string;
-  categories?: ProjectCategory[];
-  featured?: boolean;
-  intendedStack?: boolean;
-  problem?: string;
-  solution?: string;
-  details?: string;
-  stack?: string[];
-  concept: [string, string, string];
-  thumbnail?: { src: string; alt: string };
-  repository?: string;
-  demo?: string;
+  problem: string;
+  architecture: string;
+  capabilities: string[];
+  stack: string[];
+  evidence: string;
+  limitation: string;
+  documentation: { architecture: string; tests: string; limitations: string; benchmark?: string };
+  screenshots: { source: string; alt: string }[];
 };
 
 export const projects: Project[] = [
   {
-    name: "GulfConnect", title: "Healthcare Information Exchange Gateway",
-    categories: ["Healthcare Interoperability", "UAE Healthcare"],
-    featured: true,
-    intendedStack: true,
-    description: "A gateway concept for exchanging standardized clinical data across healthcare systems, informed by NABIDH, Malaffi and Riayati.",
-    problem: "Clinical systems need to exchange, validate and reconcile data from different message formats and patient identifiers.",
-    solution: "The design covers HL7 v2 to FHIR transformation, FHIR R4 exchange, patient matching, clinical validation and configurable HIE adapters.",
-    details: "The design also covers API authentication, consent management, transaction monitoring, audit logging, error handling and message reprocessing. Intended for UAE and international HIE use cases, with synthetic clinical records and simulated external adapters.",
-    stack: ["Python", "FastAPI", "FHIR R4", "HL7 v2", "PostgreSQL", "REST APIs", "Docker", "JSON", "XML", "JWT"],
-    concept: ["HL7 message", "HIE gateway", "FHIR resource"],
+    name: "FHIRForge",
+    title: "HL7 v2 to FHIR Integration Engine",
+    version: "v1.0.0",
+    categories: [projectCategories[0]],
+    description: "Receives HL7 v2 through HTTP, file upload and MLLP, validates supported messages and delivers mapped FHIR R4 Bundles.",
+    problem: "Legacy interfaces send messages that FHIR applications cannot consume directly.",
+    architecture: "HL7 intake → profile validation → FHIR mapping → SQLite audit and delivery queue.",
+    capabilities: ["ADT, ORM and ORU","MLLP and ACKs","Patient identifier scoping","FHIR validation","Routing and retries","Transaction monitoring"],
+    stack: ["Python","FastAPI","React","TypeScript","SQLite","HL7 v2","FHIR R4","MLLP"],
+    evidence: "106 automated tests passed. Six representative Bundles passed base R4 validation with 27 warnings.",
+    limitation: "Supported HL7 profiles and FHIR mappings are bounded.",
+    documentation: {"architecture":"README.md#architecture","tests":"TEST_REPORT.md","limitations":"docs/LIMITATIONS.md"},
+    screenshots: [{"source":"docs/screenshots/01-overview.png","alt":"Operations overview"},{"source":"docs/screenshots/05-fhir-transformation-workbench.png","alt":"FHIR transformation workbench"}],
   },
   {
-    name: "ClaimBridge", title: "Healthcare Claims Integration Engine",
-    categories: ["Healthcare Interoperability", "UAE Healthcare", "Insurance & Claims"],
-    featured: true,
-    intendedStack: true,
-    description: "A claims integration concept for provider-to-payer exchange, informed by eClaimLink and Shafafiya.",
-    problem: "Healthcare providers and payers need to validate claims and track submissions through approval or rejection.",
-    solution: "The design covers eligibility, claim creation and validation, configurable XML/JSON transformations and FHIR Claim, ClaimResponse, Coverage and ExplanationOfBenefit resources.",
-    details: "Intended for UAE providers, payers, healthcare technology vendors and RCM teams. The design uses synthetic claims and simulated submissions and covers rejection handling, status tracking, audit logs and a monitoring dashboard.",
-    stack: ["Python", "FastAPI", "FHIR R4", "PostgreSQL", "XML", "JSON", "REST APIs", "Docker", "JWT"],
-    concept: ["Eligibility", "Validate claim", "Payer simulation"],
+    name: "FHIRCore",
+    title: "Enterprise FHIR R4 Server",
+    version: "v1.0.0",
+    categories: [projectCategories[0]],
+    description: "HAPI FHIR server for clinical resource management, REST search, Bundles, validation, version history and role-based access.",
+    problem: "Clinical apps need a consistent repository for structured records.",
+    architecture: "React console → Spring Boot and HAPI FHIR → PostgreSQL resource storage.",
+    capabilities: ["FHIR CRUD and search","Transaction and batch Bundles","Version history","Local terminology","Patient timelines","FHIRForge replay"],
+    stack: ["Java 21","Spring Boot","HAPI FHIR","PostgreSQL","React","TypeScript","FHIR R4"],
+    evidence: "4 JUnit tests, 11 live REST scenarios and 4 Chromium scenarios passed. Four FHIRForge workflows persisted and replayed over HTTP.",
+    limitation: "Local terminology coverage is limited to the documented subset.",
+    documentation: {"architecture":"docs/ARCHITECTURE.md","tests":"README.md","limitations":"docs/LIMITATIONS.md"},
+    screenshots: [{"source":"docs/screenshots/console-overview.png","alt":"FHIR console overview"},{"source":"docs/screenshots/patient-registry-mobile.png","alt":"Mobile patient registry"}],
   },
   {
-    name: "ImageFlow", title: "DICOM & PACS Integration",
-    categories: ["Healthcare Imaging", "Healthcare Interoperability"],
-    description: "Architecture for managing, retrieving and viewing medical images.",
-    problem: "Clinical imaging teams need to locate the right study and retrieve its images within a PACS workflow.",
-    solution: "Design a responsive DICOM viewer with navigation across patients, studies, series and images, using role-based access and audit logging.",
-    details: "Defined requirements, use cases and acceptance criteria. The design also covers FHIR integration.",
-    stack: ["DICOM", "PACS", "REST APIs", "FHIR R4"],
-    concept: ["DICOM study", "PACS", "Viewer"],
+    name: "ImageFlow",
+    title: "DICOM & PACS Integration Platform",
+    version: "v1.0.0",
+    categories: [projectCategories[1], projectCategories[0]],
+    description: "Demonstrates DICOM ingestion, PACS communication, secure OHIF viewing and FHIR exchange for synthetic imaging studies.",
+    problem: "Imaging teams need to match studies to orders and check that expected images arrived.",
+    architecture: "Python modality simulator → Orthanc → Spring Boot and PostgreSQL → authorized OHIF viewing and FHIR export.",
+    capabilities: ["Synthetic CT, MR and radiography","DICOM C-ECHO and C-STORE","Study reconciliation","Authorized viewing","Role-based access","FHIR imaging exports"],
+    stack: ["Java 21","Spring Boot","PostgreSQL","Python","React","TypeScript","Orthanc","OHIF","DICOM","DICOMweb","FHIR R4"],
+    evidence: "188 automated tests passed, including six simulator tests against Orthanc.",
+    limitation: "Synthetic studies support a non-clinical imaging demonstration.",
+    documentation: {"architecture":"README.md#architecture","tests":"README.md","limitations":"README.md#known-limitations"},
+    screenshots: [{"source":"docs/screenshots/06-viewer-ct.png","alt":"OHIF viewer showing a synthetic CT study"},{"source":"docs/screenshots/09-reconciliation.png","alt":"Imaging reconciliation queue"}],
   },
   {
-    name: "FHIRCore", title: "Enterprise FHIR Server",
-    categories: ["Healthcare Interoperability"],
-    description: "A FHIR R4 server for exchanging structured clinical data.",
-    problem: "Healthcare systems need consistent formats and interfaces for exchanging clinical records.",
-    solution: "Expose FHIR resources over REST with validation, referential integrity, search and version history.",
-    details: "The server covers Patient, Practitioner, Encounter, Observation and DiagnosticReport, with API authentication and containerized deployment.",
-    stack: ["FHIR R4", "Python", "FastAPI", "PostgreSQL", "Docker"],
-    concept: ["Clinical app", "FHIR API", "Resources"],
+    name: "GulfConnect",
+    title: "Healthcare Information Exchange Gateway",
+    version: "v1.0.0",
+    categories: [projectCategories[2], projectCategories[0], projectCategories[4]],
+    description: "UAE-focused demonstration of cross-facility FHIR exchange, patient identity linking, consent and authenticated delivery.",
+    problem: "Fictional facilities need to exchange records while honoring consent and reconciling identifiers.",
+    architecture: "Facility client → FastAPI authentication and consent → FHIR validation and SQLite exchange store → delivery receipt.",
+    capabilities: ["FHIR Bundle exchange","Cross-facility identity","Consent revocation","Facility authentication","Delivery receipts","Regional simulators"],
+    stack: ["Python","FastAPI","React","TypeScript","SQLite","FHIR R4","REST APIs"],
+    evidence: "26 pytest cases and two Playwright scenarios. Verified intake of ADT, ORM and ORU collection Bundles from FHIRForge.",
+    limitation: "NABIDH-, Malaffi- and Riayati-inspired simulators are unofficial demonstrations. Live UAE network connectivity and certification are outside scope.",
+    documentation: {"architecture":"docs/ARCHITECTURE.md","tests":"README.md#verified-results","limitations":"docs/LIMITATIONS.md"},
+    screenshots: [{"source":"docs/screenshots/01-overview.png","alt":"HIE overview"},{"source":"docs/screenshots/09-regional-simulators.png","alt":"Regional HIE simulator controls"}],
   },
   {
-    name: "FHIRForge", title: "HL7 v2 to FHIR Integration Engine",
-    categories: ["Healthcare Interoperability"],
-    description: "An integration engine that bridges HL7 v2 interfaces and FHIR applications.",
-    problem: "Systems that exchange HL7 v2 messages cannot directly supply FHIR consumers with the resources they expect.",
-    solution: "Parse and validate incoming HL7 v2 messages, then map supported messages to FHIR resources.",
-    stack: ["HL7 v2", "FHIR"],
-    concept: ["HL7 v2", "Transform", "FHIR"],
+    name: "ClaimBridge",
+    title: "Healthcare Claims Integration Engine",
+    version: "v1.0.0",
+    categories: [projectCategories[5], projectCategories[0]],
+    description: "Demonstrates eligibility, prior authorization, claims adjudication, denial correction, remittance and simulated settlement.",
+    problem: "Providers and payers need traceable submissions, decisions and payment reconciliation.",
+    architecture: "React console → FastAPI workflows → deterministic adjudication and SQLite ledger → simulated exchange and FHIR export.",
+    capabilities: ["Eligibility","Prior authorization","Electronic claims","Adjudication","Denial correction","Remittance and settlement","Exact AED calculations","FHIR exports"],
+    stack: ["Python","FastAPI","React","TypeScript","SQLite","FHIR R4","JSON","XML"],
+    evidence: "41 backend and seven Chromium tests passed. A 1,000-claim synthetic workload reconciled the ledger exactly at 5.49 claims/sec.",
+    limitation: "Payer exchanges and settlement are simulated. Official regional schemas and live connectivity are outside scope.",
+    documentation: {"architecture":"README.md","tests":"TEST_REPORT.md","limitations":"docs/LIMITATIONS.md","benchmark":"PERFORMANCE_REPORT.md"},
+    screenshots: [{"source":"docs/screenshots/desktop.png","alt":"Claims dashboard"},{"source":"docs/screenshots/adjudication.png","alt":"Claim adjudication workflow"}],
   },
   {
-    name: "HealthShield", title: "Secure Healthcare API Gateway",
-    categories: ["Healthcare Security"],
-    description: "An API gateway that protects access to healthcare services.",
-    problem: "Healthcare services need consistent controls for access, request validation and auditing.",
-    solution: "Centralize OAuth 2.0 and JWT access control, rate limiting, request validation and audit logging.",
-    details: "The project covers OWASP API Security controls and security monitoring.",
-    stack: ["Python", "FastAPI", "Docker", "OAuth 2.0", "JWT"],
-    concept: ["Client", "Gateway", "API"],
+    name: "PatientResolve",
+    title: "Enterprise Master Patient Index",
+    version: "v1.1.0",
+    categories: [projectCategories[4], projectCategories[0]],
+    description: "Matches synthetic demographic records, reviews duplicates, reconciles facility identifiers and manages guarded merges.",
+    problem: "Separate identifiers and inconsistent demographics can lead to duplicate patient records.",
+    architecture: "Facility records → deterministic and fuzzy matching → review queue → enterprise record with merge history.",
+    capabilities: ["Explainable scoring","Duplicate reconciliation","Enterprise identity","Golden records","Guarded merge and unmerge","FHIR Patient matching","PIXm and PDQm subsets"],
+    stack: ["Python","FastAPI","React","TypeScript","SQLite","RapidFuzz","FHIR R4","HL7 v2","IHE"],
+    evidence: "99.51% candidate precision and 92.11% F1 in the reported 5,000-record synthetic evaluation. Clinical validation is outside the evaluation scope.",
+    limitation: "IHE transactions are documented subsets. Matching thresholds were evaluated on synthetic demographics.",
+    documentation: {"architecture":"ARCHITECTURE.md","tests":"MATCHING_EVALUATION_REPORT.md","limitations":"docs/LIMITATIONS.md"},
+    screenshots: [{"source":"docs/screenshots/overview.png","alt":"Patient identity overview"},{"source":"docs/screenshots/reconciliation.png","alt":"Duplicate reconciliation workspace"}],
   },
   {
-    name: "PatientResolve", title: "Master Patient Index",
-    categories: ["Healthcare Interoperability"],
-    description: "A patient identity project for matching records across source systems.",
-    problem: "Separate systems can contain duplicate or inconsistent records for the same patient.",
-    solution: "Identify potential matches and present duplicates for review and reconciliation.",
-    concept: ["Records", "Match", "Review"],
+    name: "HealthShield",
+    title: "Secure Healthcare API Gateway",
+    version: "v1.0.0",
+    categories: [projectCategories[3], projectCategories[0]],
+    description: "Authorizes read-only FHIR access using OAuth 2.0, OpenID Connect, JWT validation, roles and a documented SMART scope subset.",
+    problem: "FHIR endpoints need consistent access policies, request quotas and audit records.",
+    architecture: "Keycloak sign-in → FastAPI token, role and scope checks → read-only forwarding to a fixture or FHIRCore.",
+    capabilities: ["Authorization Code with PKCE","Keycloak and JWT validation","SMART scope checks","Rate limiting","Audit logging","FHIRCore connectivity"],
+    stack: ["Python","FastAPI","React","TypeScript","Keycloak","OAuth 2.0","OIDC","JWT","SMART on FHIR"],
+    evidence: "The repository documents authorization and quota checks and authenticated requests to a running FHIRCore instance.",
+    limitation: "Single-worker local gateway with read-only forwarding and bounded SMART scope support.",
+    documentation: {"architecture":"docs/ARCHITECTURE.md","tests":"docs/SECURITY_TESTING.md","limitations":"docs/LIMITATIONS.md"},
+    screenshots: [{"source":"docs/screenshots/overview.png","alt":"API gateway overview"},{"source":"docs/screenshots/patient-request.png","alt":"Patient-scoped FHIR request"}],
   },
   {
-    name: "ClinicalPulse", title: "Real-Time Healthcare Analytics",
-    categories: ["Healthcare Analytics"],
-    description: "A project for processing clinical data and monitoring trends.",
-    problem: "Clinical teams need a way to track trends across incoming data.",
-    solution: "Process clinical data for analytics and monitoring.",
-    concept: ["Clinical data", "Process", "Trends"],
+    name: "ClinicalPulse",
+    title: "Real-Time Healthcare Integration Analytics & Monitoring",
+    version: "v1.1.1",
+    categories: [projectCategories[6], projectCategories[0], projectCategories[1]],
+    description: "Tracks interface health, transactions, incidents and performance with live updates and review-gated synthetic retries.",
+    problem: "Interface teams need a shared view of outages, transaction timing and correlation across protocols.",
+    architecture: "Health probes and scoped intake → FastAPI and SQLite → alert evaluation → SSE dashboard.",
+    capabilities: ["Interface availability","Transaction dashboard","HL7, FHIR and DICOM monitoring","Correlation tracing","Alerts and incidents","Performance analytics","Review-gated synthetic retries"],
+    stack: ["Python","FastAPI","React","TypeScript","SQLite","SSE","Prometheus-compatible metrics","HL7 v2","FHIR R4","DICOM"],
+    evidence: "24 automated backend and browser tests passed. The sequential 10,000-event synthetic benchmark measured 213.28 events/sec and 7.03 ms p95 ingestion latency.",
+    limitation: "Connector coverage varies. ImageFlow denied the calling AE. A separate authorized Orthanc fixture passed C-ECHO.",
+    documentation: {"architecture":"ARCHITECTURE.md","tests":"TEST_REPORT.md","limitations":"docs/LIMITATIONS.md","benchmark":"PERFORMANCE_REPORT.md"},
+    screenshots: [{"source":"docs/screenshots/overview.png","alt":"Integration monitoring overview"},{"source":"docs/screenshots/incident.png","alt":"Incident investigation workspace"}],
   },
+];
+
+export const additionalProjects = [
   {
     name: "Narayani Home Care", title: "Healthcare Service Management",
     description: "A responsive website for home-care services and appointment booking.",
