@@ -43,13 +43,12 @@ export const education = {
 };
 
 export const skills = [
-  ["Healthcare interoperability", "HL7 v2, FHIR R4, MLLP, DICOM, DICOMweb, PACS, HAPI FHIR, HIE, master patient index, IHE PIXm and PDQm subsets, SMART on FHIR scopes"],
-  ["Healthcare domain knowledge", "HIS/HMS workflows, clinical data exchange, registration, laboratory integration concepts, radiology workflows, claims, prior authorization, consent, patient identity and interface troubleshooting"],
-  ["Programming and development", "Python, Java, JavaScript, TypeScript, SQL, HTML and CSS"],
-  ["Frameworks and databases", "FastAPI, Spring Boot, React, PostgreSQL and SQLite"],
-  ["Security and integration", "REST APIs, JSON, XML, OAuth 2.0, OpenID Connect, JWT, Keycloak, role-based access control, API validation and network troubleshooting"],
-  ["Tools and testing", "Git, GitHub, Postman, Orthanc, OHIF, Pytest, JUnit, Playwright, OpenAPI and Swagger"],
-];
+  { label: "Healthcare Standards", icon: "standards", items: "HL7 v2, FHIR R4, MLLP, DICOM, DICOMweb, PACS, IHE PIXm and PDQm subsets" },
+  { label: "Programming Languages", icon: "code", items: "Python, Java, JavaScript, TypeScript, SQL, HTML and CSS" },
+  { label: "Frameworks & Databases", icon: "database", items: "FastAPI, Spring Boot, React, HAPI FHIR, PostgreSQL and SQLite" },
+  { label: "Integration & Security", icon: "shield", items: "REST APIs, JSON, XML, OAuth 2.0, OpenID Connect, JWT, Keycloak and SMART on FHIR scopes" },
+  { label: "Development & Testing Tools", icon: "tools", items: "Git, GitHub, Postman, Orthanc, OHIF, Pytest, JUnit, Playwright, OpenAPI and Swagger" },
+] as const;
 
 type Certification = {
   title: string;

@@ -8,6 +8,9 @@ export type ProjectCategory = typeof projectCategories[number];
 type Project = {
   name: string;
   title: string;
+  cardTitle: string;
+  summary: string;
+  highlights: string[];
   version: string;
   categories: ProjectCategory[];
   description: string;
@@ -25,6 +28,9 @@ export const projects: Project[] = [
   {
     name: "FHIRForge",
     title: "HL7 v2 to FHIR Integration Engine",
+    cardTitle: "HL7 v2 to FHIR Integration Engine",
+    summary: "Validate HL7 v2 messages and route transformed FHIR R4 Bundles.",
+    highlights: ["HL7 v2", "FHIR R4", "MLLP", "FastAPI", "React"],
     version: "v1.0.0",
     categories: [projectCategories[0]],
     description: "Receives HL7 v2 through HTTP, file upload and MLLP, validates supported messages and delivers mapped FHIR R4 Bundles.",
@@ -40,6 +46,9 @@ export const projects: Project[] = [
   {
     name: "FHIRCore",
     title: "Enterprise FHIR R4 Server",
+    cardTitle: "Enterprise FHIR Server",
+    summary: "Manage, search and validate clinical resources with a HAPI FHIR server.",
+    highlights: ["FHIR R4", "HAPI FHIR", "Java 21", "Spring Boot", "PostgreSQL"],
     version: "v1.0.0",
     categories: [projectCategories[0]],
     description: "HAPI FHIR server for clinical resource management, REST search, Bundles, validation, version history and role-based access.",
@@ -55,6 +64,9 @@ export const projects: Project[] = [
   {
     name: "ImageFlow",
     title: "DICOM & PACS Integration Platform",
+    cardTitle: "DICOM & PACS Integration",
+    summary: "Ingest synthetic imaging studies, reconcile orders and view images in OHIF.",
+    highlights: ["DICOM", "Orthanc", "OHIF", "FHIR R4", "Spring Boot"],
     version: "v1.0.0",
     categories: [projectCategories[1], projectCategories[0]],
     description: "Demonstrates DICOM ingestion, PACS communication, secure OHIF viewing and FHIR exchange for synthetic imaging studies.",
@@ -70,6 +82,9 @@ export const projects: Project[] = [
   {
     name: "GulfConnect",
     title: "Healthcare Information Exchange Gateway",
+    cardTitle: "Healthcare Information Exchange Gateway",
+    summary: "Exchange FHIR records across fictional facilities with consent and identity checks.",
+    highlights: ["FHIR R4", "FastAPI", "React", "TypeScript", "SQLite"],
     version: "v1.0.0",
     categories: [projectCategories[2], projectCategories[0], projectCategories[4]],
     description: "UAE-focused demonstration of cross-facility FHIR exchange, patient identity linking, consent and authenticated delivery.",
@@ -85,6 +100,9 @@ export const projects: Project[] = [
   {
     name: "ClaimBridge",
     title: "Healthcare Claims Integration Engine",
+    cardTitle: "Healthcare Claims Integration Engine",
+    summary: "Simulate eligibility, claims adjudication, denial correction and settlement.",
+    highlights: ["FHIR R4", "FastAPI", "React", "JSON", "XML"],
     version: "v1.0.0",
     categories: [projectCategories[5], projectCategories[0]],
     description: "Demonstrates eligibility, prior authorization, claims adjudication, denial correction, remittance and simulated settlement.",
@@ -100,6 +118,9 @@ export const projects: Project[] = [
   {
     name: "PatientResolve",
     title: "Enterprise Master Patient Index",
+    cardTitle: "Enterprise Master Patient Index",
+    summary: "Match patient records, explain duplicates and review enterprise identity merges.",
+    highlights: ["FHIR R4", "IHE", "RapidFuzz", "FastAPI", "SQLite"],
     version: "v1.1.0",
     categories: [projectCategories[4], projectCategories[0]],
     description: "Matches synthetic demographic records, reviews duplicates, reconciles facility identifiers and manages guarded merges.",
@@ -115,6 +136,9 @@ export const projects: Project[] = [
   {
     name: "HealthShield",
     title: "Secure Healthcare API Gateway",
+    cardTitle: "Secure Healthcare API Gateway",
+    summary: "Control read-only FHIR access with role and scope checks.",
+    highlights: ["OAuth 2.0", "OIDC", "Keycloak", "SMART on FHIR", "FastAPI"],
     version: "v1.0.0",
     categories: [projectCategories[3], projectCategories[0]],
     description: "Authorizes read-only FHIR access using OAuth 2.0, OpenID Connect, JWT validation, roles and a documented SMART scope subset.",
@@ -130,6 +154,9 @@ export const projects: Project[] = [
   {
     name: "ClinicalPulse",
     title: "Real-Time Healthcare Integration Analytics & Monitoring",
+    cardTitle: "Healthcare Integration Monitoring",
+    summary: "Track interface health, investigate incidents and monitor live transaction activity.",
+    highlights: ["HL7 v2", "FHIR R4", "DICOM", "FastAPI", "SSE"],
     version: "v1.1.1",
     categories: [projectCategories[6], projectCategories[0], projectCategories[1]],
     description: "Tracks interface health, transactions, incidents and performance with live updates and review-gated synthetic retries.",

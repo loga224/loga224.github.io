@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { additionalProjects, projectCategories, projects, type ProjectCategory } from "../../constants/projects";
 import { SectionWrapper } from "../../hoc";
+import Icon from "../atoms/Icon";
 
 const screenshotUrl = (name: string, index: number) => `/projects/${name.toLowerCase()}-${index + 1}.webp`;
 
@@ -8,6 +9,8 @@ function ProjectCard({ project }: { project: typeof projects[number] }) {
   const repository = `https://github.com/loga224/${project.name}`;
   const release = `${repository}/releases/tag/${project.version}`;
   const source = `${repository}/blob/${project.version}/`;
+  const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   const [expanded, setExpanded] = useState(false);
 
   return (
@@ -16,22 +19,41 @@ function ProjectCard({ project }: { project: typeof projects[number] }) {
         <img src={screenshotUrl(project.name, 0)} alt={project.screenshots[0].alt} loading="lazy" decoding="async" />
       </a>
       <div className="project-body">
-        <div className="project-meta"><span>Completed · Published</span><span>{project.version}</span></div>
         <h3 id={`${project.name}-title`}>{project.name}</h3>
-        <p className="project-subtitle">{project.title}</p>
-        <p>{project.description}</p>
-        <ul className="project-capabilities" aria-label="Key capabilities">
-          {project.capabilities.map((item) => <li key={item}>{item}</li>)}
+        <p className="project-subtitle">{project.cardTitle}</p>
+        <p className="project-summary">{project.summary}</p>
+        <ul className="project-tags" aria-label="Selected technologies and standards">
+          {project.highlights.map((item) => <li key={item}>{item}</li>)}
         </ul>
-        <ul className="project-tags" aria-label="Technologies and standards">
-          {project.stack.map((item) => <li key={item}>{item}</li>)}
-        </ul>
-        <details className="project-detail" open={expanded} onToggle={(event) => setExpanded(event.currentTarget.open)}>
-          <summary>View Project<span className="sr-only"> · {project.name}</span></summary>
-          {expanded && <div className="project-evidence">
+        <div className="project-actions">
+          <button ref={trigger} className="view-details" type="button" aria-haspopup="dialog" onClick={() => {
+            setExpanded(true);
+            dialog.current?.showModal();
+          }}>View Details <span className="sr-only">for {project.name}</span><Icon name="arrow" /></button>
+          <a className="icon-link" href={repository} aria-label={`${project.name} on GitHub`} title="GitHub repository"><Icon name="github" /></a>
+        </div>
+      </div>
+      <dialog ref={dialog} className="project-dialog" aria-labelledby={`${project.name}-case-study`} onClose={() => {
+        setExpanded(false);
+        trigger.current?.focus();
+      }}>
+        <div className="dialog-header">
+          <h3 id={`${project.name}-case-study`}>{project.name}</h3>
+          <button className="icon-link" type="button" aria-label="Close details" onClick={() => dialog.current?.close()}><Icon name="close" /></button>
+        </div>
+        {expanded && <div className="project-evidence">
+          <p className="project-subtitle">{project.title}</p>
+          <p className="project-release">Completed ? Published {project.version}</p>
+          <div className="project-links">
+            <a href={repository}>GitHub Repository</a>
+            <a href={release}>Release Documentation</a>
+          </div>
             <dl>
               <dt>Problem</dt><dd>{project.problem}</dd>
               <dt>Solution</dt><dd>{project.description}</dd>
+              <dt>Key capabilities</dt>
+              <dd><ul className="project-capabilities">{project.capabilities.map((item) => <li key={item}>{item}</li>)}</ul></dd>
+              <dt>Technologies and standards</dt><dd>{project.stack.join(", ")}</dd>
               <dt>Architecture</dt><dd>{project.architecture} <a href={source + project.documentation.architecture}>Repository architecture and diagrams</a></dd>
               <dt>Testing and evaluation</dt><dd>{project.evidence} <a href={source + project.documentation.tests}>Verification evidence</a>{project.documentation.benchmark && <> · <a href={source + project.documentation.benchmark}>Benchmark report</a></>}</dd>
               <dt>Known limitations</dt><dd>{project.limitation} <a href={source + project.documentation.limitations}>Full limitations</a></dd>
@@ -48,13 +70,8 @@ function ProjectCard({ project }: { project: typeof projects[number] }) {
               </a>
               <figcaption>{project.screenshots[1].alt}</figcaption>
             </figure>
-          </div>}
-        </details>
-        <div className="project-links">
-          <a href={repository}>GitHub Repository<span className="sr-only"> · {project.name}</span></a>
-          <a href={release}>Release Documentation<span className="sr-only"> · {project.name}</span></a>
-        </div>
-      </div>
+        </div>}
+      </dialog>
     </article>
   );
 }
@@ -65,8 +82,7 @@ function Works() {
 
   return (
     <div className="portfolio-surface">
-      <h2 className="portfolio-heading">Healthcare integration projects</h2>
-      <p className="portfolio-intro">Eight published applications with synthetic workflows, release documentation and verification evidence.</p>
+      <h2 className="portfolio-heading">Selected work<span>.</span></h2>
       <div role="group" aria-label="Filter projects" className="project-filters">
         {[null, ...projectCategories].map((filter) => (
           <button key={filter ?? "all"} type="button" aria-pressed={category === filter} onClick={() => setCategory(filter)}>
@@ -74,7 +90,7 @@ function Works() {
           </button>
         ))}
       </div>
-      <p role="status" className="project-count">{filtered.length} {filtered.length === 1 ? "project" : "projects"} shown</p>
+      <p role="status" className="sr-only">{filtered.length} {filtered.length === 1 ? "project" : "projects"} shown</p>
       <div className="project-grid">
         {filtered.map((project) => <ProjectCard key={project.name} project={project} />)}
       </div>

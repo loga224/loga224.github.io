@@ -18,8 +18,9 @@ const conceptual = [
 function Ecosystem() {
   return (
     <div className="portfolio-surface">
-      <h2 className="portfolio-heading">Interoperability ecosystem</h2>
-      <p className="portfolio-intro">Portfolio applications cover message transformation, clinical storage, imaging, exchange, claims, patient identity, API security and operational monitoring.</p>
+      <h2 className="portfolio-heading">Interoperability ecosystem<span>.</span></h2>
+      <details className="project-detail mt-4">
+        <summary>Explore project connections</summary>
       <div className="ecosystem-grid">
         {([[true, "Verified in project documentation", verified], [false, "Conceptual relationships", conceptual]] as const).map(([confirmed, title, paths]) => (
           <div key={String(title)} className={`ecosystem-panel ${confirmed ? "verified" : "conceptual"}`}>
@@ -36,6 +37,7 @@ function Ecosystem() {
         ))}
       </div>
       <p className="portfolio-intro">ClinicalPulse’s ImageFlow probe recorded a rejected DICOM association. The C-ECHO success used a separate authorized Orthanc fixture. <a className="underline" href="https://github.com/loga224/ClinicalPulse/blob/v1.1.1/docs/CONNECTOR_GUIDE.md">Connector verification matrix</a></p>
+      </details>
     </div>
   );
 }
